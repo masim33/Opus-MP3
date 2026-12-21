@@ -1,0 +1,8 @@
+*.class
+build/
+.gradle/
+local.properties
+__pycache__/
+windows/ffmpeg.exe
+windows/ffprobe.exe
+windows/dist/
