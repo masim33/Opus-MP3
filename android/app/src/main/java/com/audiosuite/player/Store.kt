@@ -224,7 +224,7 @@ object Store {
     }
 
     // ------------------------------------------------------------------ library
-    fun setTracks(list: List<Track>) {
+    fun replaceTracks(list: List<Track>) {
         tracks = list.sortedWith { a, b -> naturalCompare(a.key, b.key) }
         trackMap = tracks.associateBy { it.key }
         saveLibrary()
@@ -239,7 +239,7 @@ object Store {
 
     fun removeFolder(uri: String) {
         folders = folders - uri
-        setTracks(tracks.filter { it.root != uri })
+        replaceTracks(tracks.filter { it.root != uri })
         save()
     }
 

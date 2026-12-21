@@ -38,7 +38,7 @@ fun rescan(ctx: Context, scope: CoroutineScope, useCache: Boolean) {
             val res = withContext(Dispatchers.IO) {
                 Scanner.scan(app, Store.folders, cache) { n -> Store.scanCount = n }
             }
-            Store.setTracks(res)
+            Store.replaceTracks(res)
         } finally {
             Store.scanning = false
         }
